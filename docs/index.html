@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ANYmal C · Balance after a push</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="frames.js"></script>
+<script defer src="replay.js"></script>
+</head>
+<body>
+<header><div class="wrap"><strong><i></i> ANYmal C</strong><a href="https://github.com/PawarSnehil/isaacgym-anymal-training">Experiment files ↗</a></div></header>
+<main class="wrap">
+<div class="kicker">Isaac Gym &nbsp; / &nbsp; Recorded simulation</div>
+<h1>Balance after a push</h1>
+<p>At 10 seconds the robot reverses. Two seconds later a sideways push tests whether it can recover its footing.</p>
+<section class="lab" aria-label="Recorded joint positions">
+<div class="stage">
+<div class="line"><span>Map 419 &nbsp; · &nbsp; Start 25 &nbsp; · &nbsp; Seed 11</span><button id="view">Side view</button></div>
+<canvas width="900" height="505" aria-label="Projection of sixteen measured joint and foot positions"></canvas>
+<div class="line legend"><span>● Loaded foot</span><span>○ Unloaded foot</span></div>
+</div>
+<aside><div class="kicker">Full residual PPO</div><div id="phase">Loading recording</div>
+<dl><dt>Progress</dt><dd id="distance">–</dd><dt>Tilt</dt><dd id="tilt">–</dd><dt>Stance slip</dt><dd id="slip">–</dd><dt>Joint power</dt><dd id="power">–</dd></dl>
+<div class="kicker">Tilt over 20 seconds</div>
+<svg viewBox="0 0 260 62" aria-label="Horizontal gravity component over time"><path id="trend"/><path d="M156 1V61" stroke="#ffb668" stroke-dasharray="3 3"/><path id="cursor" d="M0 1V61" stroke="#fff"/></svg>
+</aside>
+<div class="controls">
+<button id="play" disabled>Play</button><button id="push" disabled>Watch push</button><input id="time" type="range" min="1" max="1000" value="550" aria-label="Replay position" disabled><output id="stamp">11.00 s</output>
+</div>
+</section>
+<p class="note" id="notice">If the replay does not load, see the recorded measurements below. The floor grid is a visual guide.</p>
+<section class="results">
+<div><div class="kicker">Held-out tests &nbsp; / &nbsp; 288 trials per controller</div>
+<h2>Why keep the earlier gait?</h2><p>Full PPO gained 1.46 cm on average. It also increased foot slip. With half the correction, the robot finished three fewer trials than the guarded gait on a second set of maps.</p>
+<a href="https://github.com/PawarSnehil/isaacgym-anymal-training#results">Read the test protocol ↗</a></div>
+<table><caption>First three test maps</caption><thead><tr><th scope="col">Measure</th><th scope="col">Guarded</th><th scope="col">Full PPO</th></tr></thead>
+<tbody><tr><th>Progress</th><td>2.360 m</td><td>2.375 m</td></tr><tr><th>Recovered</th><td>269 / 288</td><td>270 / 288</td></tr><tr><th>Work per metre</th><td>504.58 J</td><td>500.76 J</td></tr><tr><th>Slip</th><td>21.85 mm/s</td><td>22.11 mm/s</td></tr></tbody></table>
+</section>
+</main></body></html>
