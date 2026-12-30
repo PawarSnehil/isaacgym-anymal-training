@@ -2,6 +2,10 @@
 
 [Watch the recorded trial](https://pawarsnehil.github.io/isaacgym-anymal-training/) · [First test](isaac_trial/ppo_recovery/scores.csv) · [Independent confirmation](isaac_trial/ppo_recovery/confirm-scores.csv)
 
+[![ANYmal C just after the sideways push, reconstructed from frame 606 in Blender](docs/anymal-pose.jpg)](https://pawarsnehil.github.io/isaacgym-anymal-training/)
+
+*Blender reconstruction at 12.12 seconds. The pose comes from the recorded link positions. The studio lighting and floor are illustrative. [ANYbotics model license](ANYmal_c_license.txt).*
+
 I wanted to know whether a small learned correction could make a quadruped walk farther without spending more energy or losing its footing. The difficult part was deciding what to do with a small gain in distance when one of the feet started sliding more.
 
 Open the replay and select **Watch push**. The command reverses at 10 seconds. At 12 seconds the simulator adds 0.75 m/s of lateral velocity. The replay uses measured joint positions from one example on map 419. You can switch views, pause and scrub through all 1,000 frames.

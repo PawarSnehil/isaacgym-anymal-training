@@ -16,8 +16,10 @@
 <p>At 10 seconds the robot reverses. Two seconds later a sideways push tests whether it can recover its footing.</p>
 <section class="lab" aria-label="Recorded joint positions">
 <div class="stage">
-<div class="line"><span>Map 419 &nbsp; · &nbsp; Start 25 &nbsp; · &nbsp; Seed 11</span><button id="view">Side view</button></div>
+<div class="line"><span>Map 419 · Start 25 · Seed 11</span><button id="view">Side view</button></div>
 <canvas width="900" height="505" aria-label="Projection of sixteen measured joint and foot positions"></canvas>
+<img id="pose" src="anymal-pose.jpg" alt="Blender reconstruction of the simulated robot just after the sideways push">
+<button id="still" hidden>Blender pose · 12.12 s</button>
 <div class="line legend"><span>● Loaded foot</span><span>○ Unloaded foot</span></div>
 </div>
 <aside><div class="kicker">Full residual PPO</div><div id="phase">Loading recording</div>
@@ -26,7 +28,7 @@
 <svg viewBox="0 0 260 62" aria-label="Horizontal gravity component over time"><path id="trend"/><path d="M156 1V61" stroke="#ffb668" stroke-dasharray="3 3"/><path id="cursor" d="M0 1V61" stroke="#fff"/></svg>
 </aside>
 <div class="controls">
-<button id="play" disabled>Play</button><button id="push" disabled>Watch push</button><input id="time" type="range" min="1" max="1000" value="550" aria-label="Replay position" disabled><output id="stamp">11.00 s</output>
+<button id="play" disabled>Play</button><button id="push" disabled>Watch push</button><input id="time" type="range" min="1" max="1000" value="606" aria-label="Replay position" disabled><output id="stamp">12.12 s</output>
 </div>
 </section>
 <p class="note" id="notice">If the replay does not load, see the recorded measurements below. The floor grid is a visual guide.</p>
@@ -37,4 +39,5 @@
 <table><caption>First three test maps</caption><thead><tr><th scope="col">Measure</th><th scope="col">Guarded</th><th scope="col">Full PPO</th></tr></thead>
 <tbody><tr><th>Progress</th><td>2.360 m</td><td>2.375 m</td></tr><tr><th>Recovered</th><td>269 / 288</td><td>270 / 288</td></tr><tr><th>Work per metre</th><td>504.58 J</td><td>500.76 J</td></tr><tr><th>Slip</th><td>21.85 mm/s</td><td>22.11 mm/s</td></tr></tbody></table>
 </section>
+<p class="note">The still is a Blender reconstruction of frame 606 using the <a href="https://github.com/PawarSnehil/isaacgym-anymal-training/blob/main/ANYmal_c_license.txt">ANYmal C model by ANYbotics</a>. The moving joint view uses the recorded link positions.</p>
 </main></body></html>

@@ -2,6 +2,12 @@
 const el = id => document.getElementById(id);
 const ctx = document.querySelector('canvas').getContext('2d');
 let side = false, playing = false, start = 0, task;
+function showPose(visible){
+  el('pose').hidden=!visible;
+  el('still').textContent=visible?'View joints':'Blender pose · 12.12 s';
+  el('view').textContent=visible?'Side view':side?'Angled view':'Side view';
+  document.querySelector('.legend').style.display=visible?'none':'flex';
+}
 
 function render(step) {
   const f = frames[step-1];
@@ -52,17 +58,27 @@ function frame(now){
   if(step===1000)pause();else task=requestAnimationFrame(frame);
 }
 function play(step){
+  showPose(false);
   pause();playing=true;el('play').textContent='Pause';
   start=performance.now()-20*(step===1000?1:step);task=requestAnimationFrame(frame);
 }
 if(typeof frames!=='undefined' && frames.length===1000){
   const maximum=Math.max(...frames.map(f=>f.tilt));
   el('trend').setAttribute('d',frames.map((f,i)=>(i?'L':'M')+(i*.26)+' '+(60-57*f.tilt/maximum)).join(' '));
-  el('time').oninput=()=>{pause();render(+el('time').value);};
-  el('play').onclick=()=>playing?pause():play(+el('time').value);
+  el('time').oninput=()=>{pause();showPose(false);render(+el('time').value);};
+  el('play').onclick=()=>playing?pause():play(el('pose').hidden?+el('time').value:1);
   el('push').onclick=()=>play(550);
-  el('view').onclick=()=>{side=!side;el('view').textContent=side?'Angled view':'Side view';render(+el('time').value);};
-  render(550);
+  el('view').onclick=()=>{side=!side;showPose(false);render(+el('time').value);};
+  el('still').onclick=()=>{
+    pause();
+    if(el('pose').hidden){side=false;render(606);showPose(true);}
+    else showPose(false);
+  };
+  el('pose').onerror=()=>{showPose(false);el('still').hidden=true;};
+  render(606);
+  el('still').hidden=false;
+  if(el('pose').complete&&!el('pose').naturalWidth)el('pose').onerror();
+  else showPose(true);
   for(const id of ['time','play','push']) el(id).disabled=false;
-  el('notice').textContent='One recorded example from a 96-robot scene. The grid is a visual guide. The benchmark below used separate runs with 416 robots.';
+  el('notice').textContent='Play switches from the Blender still to recorded joint positions. This example uses a 96-robot scene. The benchmark below used 416 robots.';
 }
